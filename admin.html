@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — Trunkline</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span> Trunkline</a>
+    <ul class="nav-links">
+      <li><a href="track.html">Track a shipment</a></li>
+      <li><a href="driver.html">Driver check-in</a></li>
+      <li id="logoutWrap" class="hidden"><a href="#" class="cta" id="logoutBtn">Sign out</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- LOGIN VIEW -->
+<div id="loginView" class="auth-shell">
+  <div class="card auth-card">
+    <p class="eyebrow">Staff access</p>
+    <h2 style="font-size:1.8rem;">Admin sign in</h2>
+    <form id="loginForm">
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" required autocomplete="current-password">
+      </div>
+      <button class="btn amber block" type="submit">Sign in</button>
+      <p class="muted" style="font-size:0.82rem; margin-top:14px;">
+        Admin accounts are created in the Firebase console under Authentication → Users. There is no public sign-up.
+      </p>
+    </form>
+  </div>
+</div>
+
+<!-- DASHBOARD VIEW -->
+<div id="dashboardView" class="hidden">
+  <header class="section-tight grid-bg">
+    <div class="wrap">
+      <p class="eyebrow">Admin console</p>
+      <h1 style="font-size:clamp(2rem,4vw,3rem);">Shipment control</h1>
+      <p class="lede">Generate tracking numbers, update status, and post live locations.</p>
+    </div>
+  </header>
+
+  <section class="section-tight">
+    <div class="wrap">
+      <div style="display:grid; grid-template-columns:1fr 1.4fr; gap:28px; align-items:start;">
+
+        <!-- Create shipment -->
+        <div class="card badge-corner">
+          <h3>New shipment</h3>
+          <form id="createForm">
+            <div class="field-row">
+              <div class="field">
+                <label for="sender">Sender</label>
+                <input type="text" id="sender" required>
+              </div>
+              <div class="field">
+                <label for="receiver">Receiver</label>
+                <input type="text" id="receiver" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="origin">Origin</label>
+                <input type="text" id="origin" placeholder="Douala, CM" required>
+              </div>
+              <div class="field">
+                <label for="destination">Destination</label>
+                <input type="text" id="destination" placeholder="Yaoundé, CM" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="eta">Estimated delivery</label>
+              <input type="text" id="eta" placeholder="e.g. Aug 26, 2026">
+            </div>
+            <button class="btn amber block" type="submit">Generate tracking number</button>
+          </form>
+
+          <div id="newTrackResult" class="hidden" style="margin-top:20px;">
+            <hr class="divider">
+            <p class="eyebrow">Tracking number issued</p>
+            <div class="bar" style="align-items:center;">
+              <span class="mono" id="newTrackNo" style="font-size:1.3rem; font-weight:600;">—</span>
+              <button class="copy-btn" id="copyBtn" type="button">Copy</button>
+            </div>
+            <p class="eyebrow" style="margin-top:14px;">Driver access code</p>
+            <div class="bar" style="align-items:center;">
+              <span class="mono" id="newDriverCode" style="font-size:1.1rem;">—</span>
+              <button class="copy-btn" id="copyCodeBtn" type="button">Copy</button>
+            </div>
+            <p class="muted" style="font-size:0.78rem;">Send this code to the driver so they can share live GPS from the Driver check-in page — customers won't see it.</p>
+            <a id="viewTrackLink" href="#" target="_blank" class="btn ghost" style="margin-top:12px; width:100%; justify-content:center;">View tracking page →</a>
+          </div>
+        </div>
+
+        <!-- Shipment list + update -->
+        <div class="card">
+          <div class="bar">
+            <h3 style="margin:0;">All shipments</h3>
+            <input type="text" id="searchBox" placeholder="Filter by tracking # or receiver" style="max-width:260px;">
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="table">
+              <thead>
+                <tr><th>Tracking #</th><th>Route</th><th>Status</th><th>Updated</th><th></th></tr>
+              </thead>
+              <tbody id="shipmentTableBody">
+                <tr><td colspan="5" class="muted">Loading…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Update modal -->
+  <div id="updateModal" class="hidden" style="position:fixed; inset:0; background:rgba(18,24,31,0.5); z-index:100; display:flex; align-items:center; justify-content:center; padding:20px;">
+    <div class="card" style="max-width:460px; width:100%; background:var(--white);">
+      <div class="bar">
+        <h3 style="margin:0;">Update shipment</h3>
+        <button class="copy-btn" id="closeModal" type="button">✕</button>
+      </div>
+      <p class="mono muted" id="modalTrackNo" style="margin-bottom:16px;">—</p>
+      <form id="updateForm">
+        <div class="field">
+          <label for="statusSelect">Status</label>
+          <select id="statusSelect">
+            <option>Pending Pickup</option>
+            <option>Picked Up</option>
+            <option>In Transit</option>
+            <option>Out for Delivery</option>
+            <option>Delivered</option>
+            <option>Delayed</option>
+          </select>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="locLat">Latitude</label>
+            <input type="number" step="any" id="locLat" placeholder="4.0511">
+          </div>
+          <div class="field">
+            <label for="locLng">Longitude</label>
+            <input type="number" step="any" id="locLng" placeholder="9.7679">
+          </div>
+        </div>
+        <div class="field">
+          <label for="locLabel">Location label</label>
+          <input type="text" id="locLabel" placeholder="Douala sorting hub">
+        </div>
+        <div class="field">
+          <label for="note">Note (optional)</label>
+          <input type="text" id="note" placeholder="Left facility en route to Yaoundé">
+        </div>
+        <button class="btn amber block" type="submit">Save update</button>
+        <p class="muted" style="font-size:0.78rem; margin-top:10px;">
+          Tip: to stream a driver's live GPS instead of typing coordinates, send the driver the link on the
+          <a href="driver.html" style="text-decoration:underline;">Driver check-in</a> page for this tracking number.
+        </p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

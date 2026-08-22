@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Driver check-in — Trunkline</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span> Trunkline</a>
+    <ul class="nav-links">
+      <li><a href="track.html">Track a shipment</a></li>
+      <li><a href="admin.html" class="cta">Admin</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="auth-shell">
+  <div class="card auth-card" id="setupCard">
+    <p class="eyebrow">Driver check-in</p>
+    <h2 style="font-size:1.7rem;">Share live location</h2>
+    <p class="muted" style="font-size:0.9rem;">Enter the tracking number and driver code your dispatcher gave you. Keep this page open while you drive — your phone's location will update the customer's map automatically.</p>
+    <form id="setupForm">
+      <div class="field">
+        <label for="trkId">Tracking number</label>
+        <input type="text" id="trkId" placeholder="TL25-K7QM-4821" required>
+      </div>
+      <div class="field">
+        <label for="code">Driver code</label>
+        <input type="text" id="code" placeholder="7QQK2R" required>
+      </div>
+      <button class="btn amber block" type="submit">Start sharing location</button>
+    </form>
+    <p id="setupError" class="muted hidden" style="color:var(--alert); font-size:0.85rem; margin-top:10px;"></p>
+  </div>
+
+  <div class="card auth-card hidden" id="activeCard">
+    <span class="pill live" id="sharePill"><span class="blip"></span> Sharing live</span>
+    <h2 style="font-size:1.5rem; margin-top:14px;">You're on the map</h2>
+    <p class="muted" style="font-size:0.9rem;">Tracking <span class="mono" id="activeTrkId">—</span>. Leave this tab open in the background — most phones keep GPS running while the browser is active.</p>
+    <div class="card" style="background:var(--paper); margin-top:16px;">
+      <table class="table" style="margin:0;">
+        <tr><th>Last ping</th><td id="lastPing">—</td></tr>
+        <tr><th>Accuracy</th><td id="accuracy">—</td></tr>
+      </table>
+    </div>
+    <button class="btn ghost block" id="stopBtn" style="margin-top:16px;">Stop sharing</button>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Trunkline Freight Co.</span>
+    <span class="muted mono">Location stays on until you stop sharing or close this tab</span>
+  </div>
+</footer>
+
+<script type="module" src="js/driver.js"></script>
+</body>
+</html>

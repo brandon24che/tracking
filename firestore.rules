@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Shipments: anyone can read (so customers can track without logging in).
+    // Only a signed-in admin can create or edit a shipment.
+    match /shipments/{trackingId} {
+      allow read: if true;
+      allow create, update, delete: if request.auth != null;
+    }
+
+    // Live GPS pings from drivers: anyone can read (so the tracking page
+    // updates live). Writing requires knowing the correct driverCode for
+    // that shipment -- checked server-side against the shipment document,
+    // so a driver link only works for the shipment it was issued for.
+    match /liveLocation/{trackingId} {
+      allow read: if true;
+      allow write: if request.resource.data.driverCode ==
+        get(/databases/$(database)/documents/shipments/$(trackingId)).data.driverCode;
+    }
+  }
+}

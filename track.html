@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track a shipment — Trunkline</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a href="index.html" class="brand"><span class="dot"></span> Trunkline</a>
+    <ul class="nav-links">
+      <li><a href="track.html">Track a shipment</a></li>
+      <li><a href="driver.html">Driver check-in</a></li>
+      <li><a href="admin.html" class="cta">Admin</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="section-tight grid-bg">
+  <div class="wrap">
+    <p class="eyebrow">Track a shipment</p>
+    <h1 style="font-size:clamp(2rem,4vw,3rem);">Where's my package?</h1>
+    <p class="lede">Enter the tracking number from your receipt or confirmation email.</p>
+    <form class="track-form" id="trackForm" style="max-width:520px; margin-top:20px;">
+      <input type="text" id="trackInput" placeholder="e.g. TL25-K7QM-4821" required>
+      <button class="btn amber" type="submit">Track</button>
+    </form>
+  </div>
+</header>
+
+<section class="section-tight">
+  <div class="wrap">
+
+    <div id="emptyState" class="card center" style="padding:60px 24px;">
+      <p class="muted">Enter a tracking number above to see live status and location.</p>
+    </div>
+
+    <div id="notFound" class="card center hidden" style="padding:60px 24px; border-color:var(--alert);">
+      <h3 style="color:var(--alert);">No shipment found</h3>
+      <p class="muted">Double-check the tracking number and try again.</p>
+    </div>
+
+    <div id="result" class="hidden">
+      <div class="bar">
+        <div>
+          <p class="eyebrow" id="resTrackNo">—</p>
+          <h2 id="resStatus" style="font-size:2rem;">—</h2>
+        </div>
+        <span id="resPill" class="pill">—</span>
+      </div>
+
+      <div class="split" style="align-items:start; gap:28px;">
+        <div>
+          <div id="map"></div>
+          <p class="muted mono" id="mapCaption" style="font-size:0.78rem; margin-top:10px;">Waiting for location data…</p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:16px;">Shipment details</h3>
+          <table class="table" style="margin-bottom:20px;">
+            <tr><th>From</th><td id="resOrigin">—</td></tr>
+            <tr><th>To</th><td id="resDestination">—</td></tr>
+            <tr><th>Est. delivery</th><td id="resEta">—</td></tr>
+          </table>
+          <h3 style="margin-bottom:12px;">Tracking history</h3>
+          <ul class="timeline" id="timeline"></ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Trunkline Freight Co.</span>
+    <span class="muted mono">Built on Firebase (Spark / free tier)</span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module" src="js/track.js"></script>
+</body>
+</html>
